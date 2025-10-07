@@ -1,100 +1,19 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { auth } from "@/lib/auth/auth";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { SignOutButton } from "../components/SignOutButton";
+import { redirect, unauthorized } from "next/navigation";
+import { getSession } from "@/lib/auth/actions";
 
-export default function Dashboard() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+export default async function Dashboard() {
+  const session = await getSession();
 
-  useEffect(() => {
-    // Simulate checking authentication status
-    const checkAuth = () => {
-      // In a real app, this would check for a valid token/session
-      const mockAuthStatus = localStorage.getItem("isAuthenticated") === "true";
-      setIsAuthenticated(mockAuthStatus);
-      setIsLoading(false);
-    };
+  const handleSignOut = () => {};
 
-    checkAuth();
-  }, []);
+  const handleMockSignIn = () => {};
 
-  const handleSignOut = () => {
-    localStorage.removeItem("isAuthenticated");
-    setIsAuthenticated(false);
-    alert("You have been signed out!");
-  };
-
-  const handleMockSignIn = () => {
-    localStorage.setItem("isAuthenticated", "true");
-    setIsAuthenticated(true);
-    alert("Mock authentication successful! You are now signed in.");
-  };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Checking authentication...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white py-8 px-6 shadow-lg rounded-lg text-center">
-          <div className="mb-6">
-            <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
-              <svg
-                className="h-6 w-6 text-red-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
-                />
-              </svg>
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              Access Denied
-            </h2>
-            <p className="text-gray-600 mb-6">
-              You need to be authenticated to access this page.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <button
-              onClick={handleMockSignIn}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200"
-            >
-              Mock Sign In (for demo)
-            </button>
-
-            <Link
-              href="/auth"
-              className="block w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200"
-            >
-              Go to Auth Page
-            </Link>
-
-            <Link
-              href="/"
-              className="block w-full text-gray-600 hover:text-gray-900 py-2"
-            >
-              ← Back to Home
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
+  if (!session) {
+    redirect("/auth");
   }
 
   return (
@@ -110,12 +29,7 @@ export default function Dashboard() {
               </p>
             </div>
             <div className="flex space-x-4">
-              <button
-                onClick={handleSignOut}
-                className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
-              >
-                Sign Out
-              </button>
+              <SignOutButton />
               <Link
                 href="/"
                 className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors duration-200"

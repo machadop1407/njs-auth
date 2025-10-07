@@ -1,34 +1,18 @@
 "use client";
 
+import { signOut } from "@/lib/auth/actions";
+import { authClient } from "@/lib/auth/auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
 export default function Navigation() {
   const pathname = usePathname();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const { data, refetch } = authClient.useSession();
 
-  useEffect(() => {
-    // Check authentication status
-    const checkAuth = () => {
-      const mockAuthStatus = localStorage.getItem("isAuthenticated") === "true";
-      setIsAuthenticated(mockAuthStatus);
-    };
-
-    checkAuth();
-
-    // Listen for storage changes (when user signs in/out in another tab)
-    window.addEventListener("storage", checkAuth);
-
-    return () => {
-      window.removeEventListener("storage", checkAuth);
-    };
-  }, []);
-
-  const handleSignOut = () => {
-    localStorage.removeItem("isAuthenticated");
-    setIsAuthenticated(false);
-    alert("You have been signed out!");
+  const handleSignOut = async () => {
+    await signOut();
+    refetch();
   };
 
   const navItems = [
@@ -48,28 +32,34 @@ export default function Navigation() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
-                  pathname === item.href
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              if (item.href === "/auth" && data) {
+                return;
+              }
+
+              if (item.href === "/dashboard" && !data) {
+                return;
+              }
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
+                    pathname === item.href
+                      ? "bg-blue-100 text-blue-700"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Auth Status & Actions */}
           <div className="flex items-center space-x-4">
-            {isAuthenticated ? (
+            {data ? (
               <div className="flex items-center space-x-3">
-                <span className="text-sm text-green-600 font-medium">
-                  ✓ Authenticated
-                </span>
                 <button
                   onClick={handleSignOut}
                   className="bg-red-600 hover:bg-red-700 text-white text-sm font-medium py-2 px-3 rounded-md transition-colors duration-200"
