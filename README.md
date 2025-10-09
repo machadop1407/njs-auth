@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Better Auth Integration
 
-## Getting Started
+Implement modern authentication using Better Auth library for Next.js applications.
 
-First, run the development server:
+## What You'll Learn
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Better Auth Setup**: Installing and configuring Better Auth
+- **Authentication Flow**: Sign up, sign in, and logout functionality
+- **Authorization**: Protecting routes and managing user permissions
+- **OAuth Integration**: Google and GitHub authentication
+- **Email Verification**: Email confirmation with Resend
+- **Session Management**: Client and server-side session handling
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Concepts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Better Auth**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Modern authentication library for Next.js
+- Type-safe authentication flows
+- Built-in OAuth providers
+- Email verification support
 
-## Learn More
+**Authentication Patterns**:
 
-To learn more about Next.js, take a look at the following resources:
+- Server-side session management
+- Client-side auth state
+- Middleware protection
+- Route-level authorization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**OAuth Integration**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Google OAuth setup
+- GitHub OAuth configuration
+- Social login flows
 
-## Deploy on Vercel
+**Email Verification**:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Resend integration
+- Email templates
+- Verification workflows
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Better Auth provides a modern, secure, and developer-friendly approach to authentication in Next.js applications.
